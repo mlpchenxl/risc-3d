@@ -11,8 +11,8 @@
 
 /** Articulated assets, with how far each one's joints actually travel. */
 const ARTICULATED = [
-  {id: 'sink_1', label: 'Sink', note: 'both joints travel their full range', thumb: '2 DOF'},
   {id: 'microwave_1', label: 'Microwave', note: 'door opens to 100°', poster: 'static/images/posters/manip_microwave.jpg', thumb: 'Hinge'},
+  {id: 'sink_1', label: 'Sink', note: 'both joints travel their full range', thumb: '2 DOF'},
   {id: 'electric_food_steamer_1', label: 'Food steamer', note: 'lid lifts 15 cm; its hinge is blocked', poster: 'static/images/posters/manip_steamer.jpg', thumb: 'Slide+Hinge'},
   {id: 'desk_lamp', label: 'Desk lamp', note: 'arm swings 90°; the base joint is blocked', thumb: 'Revolute'},
   {id: 'humidifier_1', label: 'Humidifier', note: 'tank lifts 6 cm; its hinge is blocked', poster: 'static/images/posters/manip_humidifier.jpg', thumb: 'Prismatic'},
@@ -21,7 +21,7 @@ const ARTICULATED = [
 ];
 
 const BUILTIN = [
-  {id: 'builtin_cabinet', label: 'TV wall cabinet', note: '6 leaves, 3 motion groups', thumb: '6 leaves'},
+  {id: 'builtin_cabinet', label: 'Pantry sink cabinetry', note: '5 hinged doors in place', thumb: '5 doors'},
   {id: 'builtin_wardrobe', label: 'Wardrobe', note: 'full-height doors', thumb: 'Full-height'},
   {id: 'builtin_room_d', label: 'Wall cabinets', note: '14 hinged doors, dual runs', thumb: '14 doors'},
 ];
@@ -279,15 +279,13 @@ async function mountBuiltinColumn(col, list) {
 export async function mountGallery(host) {
   const rigidCol = host.querySelector('[data-col="rigid"]');
   const articCol = host.querySelector('[data-col="articulated"]');
-  const builtinCol = host.querySelector('[data-col="builtin"]');
 
-  const rigidPromise = fetch('assets/rigid/index.json?v=5')
+  const rigidPromise = fetch('assets/rigid/index.json?v=6')
     .then(r => r.json())
     .then(rigidItems => mountRigidColumn(rigidCol, rigidItems));
 
   await Promise.all([
     rigidPromise,
     mountArticulatedColumn(articCol, ARTICULATED),
-    mountBuiltinColumn(builtinCol, BUILTIN),
   ]);
 }

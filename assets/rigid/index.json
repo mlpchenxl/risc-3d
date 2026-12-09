@@ -1,5 +1,13 @@
 [
  {
+  "id": "office_chair_1",
+  "label": "Office chair",
+  "mass_kg": 12.0,
+  "hulls": 67,
+  "friction": 0.6,
+  "tris": 87236
+ },
+ {
   "id": "bar_stool_1_000",
   "label": "Bar stool",
   "mass_kg": 7.5,
@@ -14,14 +22,6 @@
   "hulls": 234,
   "friction": 0.6,
   "tris": 182265
- },
- {
-  "id": "office_chair_1",
-  "label": "Office chair",
-  "mass_kg": 12.0,
-  "hulls": 67,
-  "friction": 0.6,
-  "tris": 87236
  },
  {
   "id": "fire_extinguisher_1_000",

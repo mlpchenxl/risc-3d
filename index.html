@@ -4,45 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- TODO(meta): fill in once the arXiv posting and author list are settled. -->
-  <meta name="title" content="RISC-3D: Reconstructing Interactive Simulatable 3D Scenes">
-  <meta name="description" content="RISC-3D turns a 3D Gaussian Splatting capture of a real room into a fully simulatable scene: rigid, articulated and built-in assets with joints and collision geometry, loadable in MuJoCo and Isaac.">
-  <meta name="keywords" content="3D Gaussian Splatting, scene reconstruction, articulated objects, MuJoCo, Isaac Sim, robot manipulation, indoor scenes">
-  <meta name="author" content="AUTHOR_LIST_TODO">
+  <meta name="title" content="RISC-3D: Reconstructing Interactive 3D Scenes from Real-World Captures (AAAI 2027)">
+  <meta name="description" content="RISC-3D (AAAI 2027) converts a metric multi-room 3D Gaussian Splatting capture into an interactive simulation scene with rigid, articulated, and built-in assets exported in MJCF and USD.">
+  <meta name="keywords" content="RISC-3D, AAAI 2027, 3D Gaussian Splatting, scene reconstruction, articulated objects, MuJoCo, Isaac Sim, sim-to-real, robot manipulation">
+  <meta name="author" content="Fengyi Chen, Zhitao Wang, Ziheng Ji, Feng Qiu, Wenguo Hou, Xiaoran Wang, Ming Yang, Tong Qin">
   <meta name="robots" content="index, follow">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="RISC-3D: Reconstructing Interactive Simulatable 3D Scenes">
-  <meta property="og:description" content="From a 3DGS capture of a real room to a simulatable scene with 161 bodies and 101 joints.">
-  <meta property="og:url" content="https://TODO.github.io/risc3d/">
-  <meta property="og:image" content="https://TODO.github.io/risc3d/static/images/social_preview.jpg">
+  <meta property="og:title" content="RISC-3D: Reconstructing Interactive 3D Scenes from Real-World Captures (AAAI 2027)">
+  <meta property="og:description" content="From casual multi-room 3DGS captures to physically consistent MJCF & USD simulation scenes for closed-loop robot manipulation and zero-shot sim-to-real transfer.">
+  <meta property="og:url" content="https://mlpchenxl.github.io/risc-3d/">
+  <meta property="og:image" content="https://mlpchenxl.github.io/risc-3d/static/images/social_preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <title>RISC-3D &middot; Reconstructing Interactive Simulatable 3D Scenes</title>
+  <title>RISC-3D &middot; Reconstructing Interactive 3D Scenes from Real-World Captures (AAAI 2027)</title>
 
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg?v=2">
   <link rel="alternate icon" type="image/x-icon" href="static/images/favicon.ico?v=2">
 
-  <!-- Everything is served locally: no Google Fonts, no CDN jQuery, no
-       academicons. The page has to load behind a firewall and out of a plain
-       gh-pages checkout, and the template's Inter falls back cleanly to the
-       system UI stack. -->
+  <!-- Everything is served locally: no Google Fonts, no CDN jQuery, no academicons. -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/risc3d.css?v=6">
+  <link rel="stylesheet" href="static/css/risc3d.css?v=15">
 
-  <!-- Font Awesome is loaded as the SVG+JS build, not the CSS one: the template
-       ships no `webfonts/` directory, so the CSS build's icons would all 404.
-       bulma-carousel / bulma-slider / jquery are vendored under static/ but not
-       loaded — nothing on this page uses a carousel yet. -->
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/risc3d.js?v=5"></script>
+  <script defer src="static/js/catalog-data.js?v=6"></script>
+  <script defer src="static/js/risc3d.js?v=11"></script>
 
-  <!-- Bare specifiers for the two viewer panels. Neither three.js, the MuJoCo
-       engine nor the splat scene is fetched with the page: they start when the
-       reader scrolls near "Explore the scene", or on their button first. -->
   <script type="importmap">
     {
       "imports": {
@@ -51,7 +41,7 @@
       }
     }
   </script>
-  <script type="module" src="static/js/gallery-boot.js?v=11"></script>
+  <script type="module" src="static/js/gallery-boot.js?v=14"></script>
   <script type="module" src="static/js/splat-panel.js?v=3"></script>
 </head>
 
@@ -59,15 +49,18 @@
 
 <!-- ═══ header ══════════════════════════════════════════════════════════ -->
 <header class="site-header">
-  <a class="wordmark" href="#top" aria-label="RISC-3D home">RISC-3D<span class="dot">.</span></a>
+  <div class="wordmark-wrap">
+    <a class="wordmark" href="#top" aria-label="RISC-3D home">RISC-3D<span class="dot">.</span></a>
+    <span class="header-venue-pill">AAAI 2027</span>
+  </div>
   <nav class="header-nav" aria-label="Quick navigation">
     <a href="#abstract">Abstract</a>
+    <a href="#explore">Capture</a>
     <a href="#method">Method</a>
-    <a href="#explore">The Capture</a>
-    <a href="#assets">Assets</a>
-    <a href="#interact">Simulation</a>
+    <a href="#rooms">Scenes</a>
+    <a href="#assets">Assets &amp; Sim</a>
     <a href="#results">Manipulation</a>
-    <a href="#BibTeX">BibTeX</a>
+    <a href="#bibtex">BibTeX</a>
   </nav>
 </header>
 
@@ -80,9 +73,50 @@
   </video>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-content">
+    <div class="hero-venue-badge">
+      <span class="venue-dot" aria-hidden="true"></span>
+      <span>AAAI 2027</span>
+    </div>
     <h1 id="project-title">RISC-3D</h1>
-    <p class="hero-subtitle"><span>Reconstructing Interactive Simulatable</span><span>3D Scenes from Real Captures</span></p>
+    <p class="hero-subtitle"><span>Reconstructing Interactive 3D Scenes</span><span>from Real-World Captures</span></p>
+    <div class="hero-authors-block" aria-label="Authors and affiliations">
+      <div class="hero-authors-list">
+        <div class="hero-authors-row">
+          <span class="hero-author">Fengyi Chen<sup>1</sup></span>
+          <span class="hero-author">Zhitao Wang<sup>1</sup></span>
+          <span class="hero-author">Ziheng Ji<sup>1</sup></span>
+          <span class="hero-author">Feng Qiu<sup>2,3</sup></span>
+        </div>
+        <div class="hero-authors-row">
+          <span class="hero-author">Wenguo Hou<sup>2,3</sup></span>
+          <span class="hero-author">Xiaoran Wang<sup>2,3</sup></span>
+          <span class="hero-author">Ming Yang<sup>1</sup></span>
+          <span class="hero-author">Tong Qin<sup>1*</sup></span>
+        </div>
+      </div>
+      <div class="hero-affils">
+        <div class="hero-affil-row">
+          <span><sup>1</sup>Shanghai Jiao Tong University</span>
+          <span><sup>2</sup>Xiaomi Robotics</span>
+        </div>
+        <div class="hero-affil-row">
+          <span><sup>3</sup>Beijing Key Laboratory of Intelligent Driving Foundation Models and Simulation</span>
+        </div>
+      </div>
+      <div class="hero-correspondence">
+        <span>* Corresponding author</span> &middot;
+        <span>{<a href="mailto:joeey@sjtu.edu.cn">joeey</a>, <a href="mailto:qintong@sjtu.edu.cn">qintong</a>}@sjtu.edu.cn</span>
+      </div>
+    </div>
     <div class="resources" aria-label="Project resources">
+      <button type="button" class="is-active-cta" data-full="static/videos/full_narrated.mp4" data-audio="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+        Video
+      </button>
+      <a href="#assets" class="is-active-cta">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>
+        Live Demo <span class="resource-status">In browser</span>
+      </a>
       <button type="button" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7zM14 3v5h4M9 12h6M9 16h6"/></svg>
         Paper <span class="resource-status">Coming soon</span>
@@ -91,41 +125,41 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
         Code <span class="resource-status">Coming soon</span>
       </button>
-      <button type="button" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
-        Dataset <span class="resource-status">Coming soon</span>
-      </button>
-      <button type="button" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></svg>
-        Try RISC-3D <span class="resource-status">Coming soon</span>
-      </button>
     </div>
   </div>
 </section>
 
-<!-- ═══ abstract ════════════════════════════════════════════════════════ -->
+<!-- ═══ abstract ══════════════════════════════════════════════════════════ -->
 <section class="section" id="abstract">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO(abstract): paste the final abstract from main_english.tex. -->
           <p>
-            Photorealistic capture and interactive simulation have advanced
-            separately: a 3D Gaussian Splatting scan reproduces a room down to its
-            reflections but cannot be touched, while a simulatable scene is authored
-            by hand. RISC-3D closes that gap. From a multi-room 3DGS capture we
-            recover the scene's structure, classify every object as rigid,
-            articulated, built-in or background, reconstruct each class with the
-            method its geometry demands, and resolve the result into a physically
-            consistent scene.
-          </p>
-          <p>
-            The output is not a mesh dump but an MJCF scene with collision geometry,
-            mass and friction, and driven joints &mdash; 161 bodies and 101 joints
-            for the room shown here &mdash; which loads unmodified in both MuJoCo and
-            Isaac Sim and supports robot manipulation out of the box.
+            3D Gaussian Splatting (3DGS) enables photorealistic reconstruction of
+            real-world spaces, making it a promising environment for training robot
+            policies in their deployment settings. However, a 3DGS scene is a single
+            static field with no separable objects, collision geometry, or
+            articulated joints; it can be rendered, but not simulated. We present
+            RISC-3D, a framework that converts a metric-scale, multi-room 3DGS
+            reconstruction into an interactive simulation scene. Its core principle
+            is that an object&rsquo;s physical role determines how it is
+            reconstructed and placed back into the scene. An agentic parser segments
+            object instances and assigns each a rigid, articulated, or built-in
+            role. Rigid objects are generatively completed and anisotropically
+            rescaled to their measured extents. Articulated objects are rebuilt part
+            by part at their measured size, preserving joint anchors and motion
+            ranges, while built-in cabinetry is reconstructed in place on its host
+            wall. A support-aware contact stage then resolves interpenetration and
+            floating between objects, and the final scenes are exported to MJCF and
+            USD. On 7 captured multi-room scenes, RISC-3D recovers 83% of annotated
+            objects with a mean translation error of 5.29 cm, while 98.1% of
+            reconstructed objects rest stably under gravity in simulation. Similar
+            performance holds on 10 public InteriorGS scenes, with 4.34 cm
+            translation error and 98.3% stability. Manipulation policies fine-tuned
+            in three RISC-3D scenes transfer zero-shot to a real robot with 60%
+            average success.
           </p>
         </div>
       </div>
@@ -133,37 +167,10 @@
   </div>
 </section>
 
-<!-- ═══ method ══════════════════════════════════════════════════════════ -->
-<section class="section" id="method" style="background:var(--background-secondary);">
+<!-- ═══ explore (live WebGL 3DGS capture) ═══════════════════════════════ -->
+<section class="section" id="explore" style="background:var(--background-secondary);">
   <div class="container is-max-widescreen">
-    <h2 class="title is-3 has-text-centered">Method</h2>
-
-    <div class="risc-card" style="margin-bottom:2.5rem;">
-      <img src="static/images/figure1.jpg" alt="RISC-3D pipeline overview" style="background:#fff;">
-    </div>
-
-    <div class="columns is-centered">
-      <div class="column is-full">
-        <div class="risc-card">
-          <video poster="static/images/posters/method.jpg" controls playsinline
-                 controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
-                 preload="none" src="static/videos/method.mp4"></video>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ explore ═════════════════════════════════════════════════════════ -->
-<section class="section" id="explore">
-  <div class="container is-max-widescreen">
-    <h2 class="title is-3 has-text-centered">The capture</h2>
-    <div class="content has-text-centered" style="max-width:780px;margin:0 auto 2.5rem;">
-      <p style="color:var(--text-secondary);">
-        Where every asset below came from: 2.6 million gaussians across the full
-        storey capture, photoreal and completely inert.
-      </p>
-    </div>
+    <h2 class="title is-3 has-text-centered">The Capture &middot; Live 3DGS Storey</h2>
 
     <div class="columns is-centered">
       <div class="column is-four-fifths">
@@ -179,17 +186,108 @@
         </div>
         <div class="risc-cap risc-cap-attached">
           <b>Real capture</b>
-          <span>2,573,121 gaussians, orbitable.</span>
+          <span>2,573,121 Gaussians, orbitable.</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ asset gallery ═══════════════════════════════════════════════════ -->
-<section class="section" id="assets" style="background:var(--background-secondary);">
+<!-- ═══ method + 4-step interactive breakdown ═══════════════════════════ -->
+<section class="section" id="method">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+
+    <div class="risc-card">
+      <img src="static/images/figure1.jpg" alt="RISC-3D pipeline overview" style="background:#fff;">
+    </div>
+
+    <!-- Interactive 4-Step Pipeline Explorer -->
+    <div class="method-stepper" id="method-stepper">
+      <div class="method-tabs" role="tablist" aria-label="RISC-3D pipeline stages">
+        <button class="method-tab is-active" type="button" role="tab" aria-selected="true" data-step="parsing">
+          <span class="method-tab-num">Step 01</span>
+          <span class="method-tab-title">Agentic Scene Parsing</span>
+        </button>
+        <button class="method-tab" type="button" role="tab" aria-selected="false" data-step="rigid">
+          <span class="method-tab-num">Step 02</span>
+          <span class="method-tab-title">Rigid Completion &amp; Scaling</span>
+        </button>
+        <button class="method-tab" type="button" role="tab" aria-selected="false" data-step="articulated">
+          <span class="method-tab-num">Step 03</span>
+          <span class="method-tab-title">Part-by-Part Articulation</span>
+        </button>
+        <button class="method-tab" type="button" role="tab" aria-selected="false" data-step="builtin">
+          <span class="method-tab-num">Step 04</span>
+          <span class="method-tab-title">In-Place Built-in Cabinetry</span>
+        </button>
+      </div>
+
+      <div class="method-stage-wrap">
+        <video id="method-step-video" poster="static/images/posters/step_1.jpg" muted loop playsinline
+               controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
+               preload="none"></video>
+      </div>
+
+      <div class="method-footer">
+        <div class="method-desc">
+          <b id="method-step-title">Step 1 &middot; Agentic Scene Parsing &amp; Role Assignment</b>
+          <span id="method-step-desc">Partitions the metric multi-room 3DGS capture via occupancy grids, samples surrounding camera views, segments object instances, and assigns each a physical role: rigid, articulated, or built-in.</span>
+        </div>
+        <button class="method-overview-btn" type="button" data-full="static/videos/method.mp4">
+          <i class="fas fa-play-circle"></i>
+          <span>Full Method Walkthrough (2:04)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5-room synchronized 3DGS vs simulation split slider ═════════════ -->
+<section class="section" id="rooms" style="background:var(--background-secondary);">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Multi-Room Reconstructions</h2>
+
+    <div id="room-showcase">
+      <div class="room-tabs" role="tablist" aria-label="Select reconstructed room">
+        <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="a">Room A</button>
+        <button class="room-tab is-active" type="button" role="tab" aria-selected="true" data-room="b">Room B</button>
+        <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="c">Room C</button>
+        <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="d">Room D</button>
+        <button class="room-tab" type="button" role="tab" aria-selected="false" data-room="e">Room E</button>
+      </div>
+
+      <div class="risc-video-slider">
+        <!-- Base layer (visible on the right): RISC-3D interactive simulation -->
+        <video id="room-vid-sim" poster="static/images/posters/room_b_sim.jpg" muted playsinline
+               controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
+               preload="none"></video>
+        <!-- Clipped layer (visible on the left): Original 3DGS capture -->
+        <div class="after">
+          <video id="room-vid-gs" poster="static/images/posters/room_b_gs.jpg" muted playsinline
+                 controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
+                 preload="none"></video>
+        </div>
+        <div class="handle" aria-hidden="true"></div>
+        <div class="tag-l">3DGS Capture &middot; Inert</div>
+        <div class="tag-r">RISC-3D &middot; Simulatable &amp; Articulated</div>
+      </div>
+
+      <div class="room-bar">
+        <div class="room-bar-info">
+          <b id="room-info-title">Room B</b>
+          <span id="room-info-desc">161 bodies and 101 driven joints &mdash; TV wall cabinet, sideboard, L-shaped kitchen cabinetry, appliances, and bar stools &middot; 32 s</span>
+        </div>
+        <button class="room-play-btn" id="room-play-toggle" type="button">Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ asset & physics gallery ═════════════════════════════════════════ -->
+<section class="section" id="assets">
   <div class="assets-wide-container">
-    <h2 class="title is-3 has-text-centered">What comes out</h2>
+    <h2 class="title is-3 has-text-centered">Interactive Assets &amp; Live MuJoCo Physics</h2>
 
     <div class="gal gallery-grid" id="interact">
       <!-- Column 1: Rigid -->
@@ -235,49 +333,40 @@
           <div class="gal-facts" data-meta data-facts></div>
         </div>
       </article>
+    </div>
 
-      <!-- Column 3: Built-in -->
-      <article class="gallery-col" data-col="builtin" tabindex="0">
-        <header class="gallery-col-head">
-          <span class="gallery-badge is-builtin">Built-in</span>
-          <p class="gallery-sub">Wall-mounted cabinetry reconstructed in-place.</p>
-        </header>
-        <div class="gal-frame gallery-frame">
-          <button class="gal-arrow is-prev" type="button" data-prev aria-label="Previous built-in asset">
-            <i class="fas fa-chevron-left"></i>
-          </button>
-          <div class="gallery-stage gal-stage" data-stage></div>
-          <button class="gal-arrow is-next" type="button" data-next aria-label="Next built-in asset">
-            <i class="fas fa-chevron-right"></i>
-          </button>
-        </div>
-        <div class="gal-caption gallery-caption">
-          <b data-title></b>
-          <div class="gal-facts" data-meta data-facts></div>
-        </div>
-      </article>
+    <!-- Studio Asset Catalog (36 reconstructed objects across Rooms A–E) -->
+    <div class="catalog-block" id="asset-catalog">
+      <h3 class="title is-4 has-text-centered" style="margin-bottom:0.4rem;">Reconstructed Asset Catalog</h3>
+
+      <div class="catalog-tabs" role="tablist" aria-label="Filter reconstructed assets by role">
+        <button class="catalog-tab is-active" type="button" role="tab" aria-selected="true" data-cat="articulated">
+          <span>Articulated</span><span class="catalog-count">11</span>
+        </button>
+        <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-cat="rigid">
+          <span>Rigid</span><span class="catalog-count">21</span>
+        </button>
+        <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-cat="builtin">
+          <span>Built-in</span><span class="catalog-count">4</span>
+        </button>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid" data-cat="articulated"></div>
+
+      <div class="catalog-more-wrap" id="catalog-more-wrap">
+        <button class="catalog-more-btn" id="catalog-more-btn" type="button">Show all 11 Articulated assets</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ results ═════════════════════════════════════════════════════════ -->
+<!-- ═══ downstream robot manipulation & sim-to-real ═════════════════════ -->
 <section class="section" id="results" style="background:var(--background-secondary);">
   <div class="container is-max-widescreen">
     <h2 class="title is-3 has-text-centered">Downstream Tasks &middot; Robot Manipulation</h2>
-    <div class="content has-text-centered" style="max-width:780px;margin:0 auto 2.5rem;">
-      <p style="color:var(--text-secondary);">
-        Reconstructed RISC-3D environments directly power closed-loop policy learning in simulation and zero-shot deployment in the real world.
-      </p>
-    </div>
 
-    <h3 class="title is-4 has-text-centered" style="margin-top:1.5rem;">Simulation Experiments</h3>
-    <div class="content has-text-centered" style="max-width:780px;margin:0 auto 2rem;">
-      <p class="risc-section-sub has-text-centered" style="color:var(--text-secondary);">
-        Closed-loop mobile manipulation and articulated object interaction in Isaac Sim.
-      </p>
-    </div>
+    <h3 class="title is-4 has-text-centered" style="margin-top:1.5rem;margin-bottom:1.5rem;">Simulation Experiments</h3>
 
-    <!-- TODO(order): decide the running order and which clips make the cut. -->
     <div class="risc-grid">
       <div class="risc-card is-clickable" data-full="static/videos/manip_open_door_1080.mp4">
         <video poster="static/images/posters/manip_open_door.jpg" muted loop playsinline
@@ -297,7 +386,7 @@
         <video poster="static/images/posters/manip_microwave.jpg" muted loop playsinline
                controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
                preload="none" data-lazy data-src="static/videos/manip_microwave_720.mp4"></video>
-        <div class="risc-cap"><b>Microwave</b><span>drop-down door &middot; 22 s</span></div>
+        <div class="risc-cap"><b>Microwave</b><span>drop-down door &amp; dial &middot; 22 s</span></div>
       </div>
 
       <div class="risc-card is-clickable" data-full="static/videos/manip_push_chair_1080.mp4">
@@ -311,7 +400,7 @@
         <video poster="static/images/posters/manip_steamer.jpg" muted loop playsinline
                controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
                preload="none" data-lazy data-src="static/videos/manip_steamer_720.mp4"></video>
-        <div class="risc-cap"><b>Steamer</b><span>lid removal &middot; 14 s</span></div>
+        <div class="risc-cap"><b>Steamer</b><span>appliance button &amp; lid &middot; 14 s</span></div>
       </div>
 
       <div class="risc-card is-clickable" data-full="static/videos/manip_rice_cooker_1080.mp4">
@@ -325,23 +414,18 @@
         <video poster="static/images/posters/manip_humidifier.jpg" muted loop playsinline
                controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
                preload="none" data-lazy data-src="static/videos/manip_humidifier_720.mp4"></video>
-        <div class="risc-cap"><b>Humidifier</b><span>tank removal &middot; 15 s</span></div>
+        <div class="risc-cap"><b>Humidifier</b><span>top-lid removal &middot; 15 s</span></div>
       </div>
 
       <div class="risc-card is-clickable" data-full="static/videos/manip_airfly_1080.mp4">
         <video poster="static/images/posters/manip_airfly.jpg" muted loop playsinline
                controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false;"
                preload="none" data-lazy data-src="static/videos/manip_airfly_720.mp4"></video>
-        <div class="risc-cap"><b>Air fryer</b><span>drawer pull &middot; 15 s</span></div>
+        <div class="risc-cap"><b>Air fryer</b><span>prismatic drawer pull &middot; 15 s</span></div>
       </div>
     </div>
 
-    <h3 class="title is-4 has-text-centered" style="margin-top:3rem;">Sim-to-Real Experiments</h3>
-    <div class="content has-text-centered" style="max-width:780px;margin:0 auto 2rem;">
-      <p class="risc-section-sub has-text-centered" style="color:var(--text-secondary);">
-        Zero-shot deployment of policies trained in the reconstructed simulation onto the physical robot.
-      </p>
-    </div>
+    <h3 class="title is-4 has-text-centered" style="margin-top:3rem;margin-bottom:1.5rem;">Sim-to-Real Experiments</h3>
 
     <div class="risc-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));max-width:980px;margin:0 auto;">
       <div class="risc-card is-clickable" data-full="static/videos/sim2real_airfryer.mp4">
@@ -371,11 +455,11 @@
         <i class="fas fa-copy"></i><span id="copy-label">Copy</span>
       </button>
     </div>
-    <pre><code id="bibtex-content">@article{risc3d,
-  title   = {RISC-3D: Reconstructing Interactive Simulatable 3D Scenes from Real Captures},
-  author  = {TODO},
-  journal = {TODO},
-  year    = {2026}
+    <pre><code id="bibtex-content">@inproceedings{chen2027risc3d,
+  title     = {RISC-3D: Reconstructing Interactive 3D Scenes from Real-World Captures},
+  author    = {Chen, Fengyi and Wang, Zhitao and Ji, Ziheng and Qiu, Feng and Hou, Wenguo and Wang, Xiaoran and Yang, Ming and Qin, Tong},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
 }</code></pre>
   </div>
 </section>
@@ -399,7 +483,7 @@
   </div>
 </footer>
 
-<!-- lightbox for full-resolution result clips -->
+<!-- lightbox for full-resolution result clips & narrated showcase video -->
 <div class="risc-lightbox" id="lightbox">
   <button class="close" aria-label="close">&times;</button>
   <video controls autoplay loop playsinline
