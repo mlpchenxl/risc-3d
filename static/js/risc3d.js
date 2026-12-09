@@ -197,7 +197,7 @@
         posterGs: 'static/images/posters/room_a_gs.jpg',
         posterSim: 'static/images/posters/room_a_sim.jpg',
         title: 'Room A',
-        desc: 'Full-height multi-door built-in wardrobe, dining table, upholstered bench, and household objects · 24 s'
+        desc: 'Full-height multi-door built-in wardrobe, dining table, upholstered bench, and household objects'
       },
       b: {
         gs: 'static/videos/rooms/room_b_gs.mp4',
@@ -205,7 +205,7 @@
         posterGs: 'static/images/posters/room_b_gs.jpg',
         posterSim: 'static/images/posters/room_b_sim.jpg',
         title: 'Room B',
-        desc: '161 bodies and 101 driven joints — TV wall cabinet, sideboard, L-shaped kitchen cabinetry, appliances, and bar stools · 32 s'
+        desc: '161 bodies and 101 driven joints — TV wall cabinet, sideboard, L-shaped kitchen cabinetry, appliances, and bar stools'
       },
       c: {
         gs: 'static/videos/rooms/room_c_gs.mp4',
@@ -213,7 +213,7 @@
         posterGs: 'static/images/posters/room_c_gs.jpg',
         posterSim: 'static/images/posters/room_c_sim.jpg',
         title: 'Room C',
-        desc: 'Hinged room entry door, built-in wall storage, mobile display stand, conference table, and swivel chairs · 28 s'
+        desc: 'Hinged room entry door, built-in wall storage, mobile display stand, conference table, and swivel chairs'
       },
       d: {
         gs: 'static/videos/rooms/room_d_gs.mp4',
@@ -221,7 +221,7 @@
         posterGs: 'static/images/posters/room_d_gs.jpg',
         posterSim: 'static/images/posters/room_d_sim.jpg',
         title: 'Room D',
-        desc: '14 hinged cabinet doors across dual wall runs reconstructed directly in place · 25 s'
+        desc: '14 hinged cabinet doors across dual wall runs reconstructed directly in place'
       },
       e: {
         gs: 'static/videos/rooms/room_e_gs.mp4',
@@ -229,7 +229,7 @@
         posterGs: 'static/images/posters/room_e_gs.jpg',
         posterSim: 'static/images/posters/room_e_sim.jpg',
         title: 'Room E',
-        desc: 'Double-door refrigerator, vending machine, commercial water dispenser, sink cabinetry, and countertop objects · 22 s'
+        desc: 'Double-door refrigerator, vending machine, commercial water dispenser, sink cabinetry, and countertop objects'
       }
     };
 
